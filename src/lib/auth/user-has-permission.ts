@@ -1,3 +1,4 @@
+'use server';
 import { getUserPermissions } from '@/actions';
 
 export const userHasPermission = async (

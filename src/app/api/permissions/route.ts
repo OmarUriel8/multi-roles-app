@@ -27,6 +27,19 @@ export async function GET(request: NextRequest) {
 
 		const { searchParams } = new URL(request.url);
 		const activeOnly = searchParams.get('active') === 'true';
+		const limitParam = searchParams.get('limit');
+		const offsetParam = searchParams.get('offset');
+
+		let limit = Number(limitParam);
+		let offset = Number(offsetParam);
+
+		if (!Number.isFinite(limit) || limit < 1) {
+			limit = 12;
+		}
+
+		if (!Number.isFinite(offset) || offset < 0) {
+			offset = 0;
+		}
 
 		const where = activeOnly ? { active: true } : {};
 
@@ -47,9 +60,18 @@ export async function GET(request: NextRequest) {
 			orderBy: {
 				createdAt: 'desc',
 			},
+			take: limit,
+			skip: offset,
 		});
 
-		return NextResponse.json(permissions);
+		const totalCount = await prisma.permission.count({ where: where });
+		const totalPages = Math.ceil(totalCount / limit);
+
+		return NextResponse.json({
+			totalCount,
+			totalPages,
+			permissions,
+		});
 	} catch (error) {
 		console.error('Error al listar permisos:', error);
 		return NextResponse.json({ error: 'Error al listar permisos' }, { status: 500 });

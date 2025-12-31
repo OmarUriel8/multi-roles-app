@@ -3,3 +3,8 @@ export * from './ui/button';
 export * from './ui/card';
 export * from './ui/input';
 export * from './provider/Provider';
+export * from './ui/pagination/Pagination';
+export * from './ui/tooltip-button/TooltipButton';
+export * from './ui/table';
+export * from './ui/checkbox';
+export * from './ui/select';

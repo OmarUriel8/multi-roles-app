@@ -1,3 +1,4 @@
+'use server';
 import { Permission } from '@/interfaces';
 import { prisma } from '@/lib/prisma';
 

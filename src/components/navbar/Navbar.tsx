@@ -3,6 +3,7 @@
 import { useSession, signOut } from 'next-auth/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Button } from '../ui/button';
 
 export const Navbar = () => {
 	const { data: session } = useSession();
@@ -60,12 +61,13 @@ export const Navbar = () => {
 					</div>
 					<div className="flex items-center">
 						<span className="text-sm text-gray-700 mr-4">{session.user?.email}</span>
-						<button
+						<Button
+							variant="link"
 							onClick={() => signOut({ callbackUrl: '/auth/login' })}
 							className="text-sm text-gray-500 hover:text-gray-700"
 						>
 							Cerrar Sesión
-						</button>
+						</Button>
 					</div>
 				</div>
 			</div>
