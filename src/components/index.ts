@@ -8,3 +8,4 @@ export * from './ui/tooltip-button/TooltipButton';
 export * from './ui/table';
 export * from './ui/checkbox';
 export * from './ui/select';
+export * from './ui/dialog';

@@ -45,8 +45,8 @@ export const LoginForm = () => {
 					{error}
 				</div>
 			)}
-			<div className="rounded-md shadow-sm -space-y-px">
-				<div>
+			<div className="rounded-md shadow-sm -space-y-x">
+				<div className="mt-6">
 					<label htmlFor="email" className="sr-only">
 						Email
 					</label>
@@ -62,7 +62,7 @@ export const LoginForm = () => {
 						onChange={(e) => setEmail(e.target.value)}
 					/>
 				</div>
-				<div>
+				<div className="">
 					<label htmlFor="password" className="sr-only">
 						Contraseña
 					</label>

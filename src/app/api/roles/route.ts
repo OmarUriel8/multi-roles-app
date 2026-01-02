@@ -17,9 +17,30 @@ export async function GET(request: NextRequest) {
 			return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 		}
 
+		const { searchParams } = new URL(request.url);
+
+		const limitParam = searchParams.get('limit');
+		const offsetParam = searchParams.get('offset');
+
+		let limit = Number(limitParam);
+		let offset = Number(offsetParam);
+
+		if (!Number.isFinite(limit) || limit < 1) {
+			limit = 12;
+		}
+
+		if (!Number.isFinite(offset) || offset < 0) {
+			offset = 0;
+		}
+
 		const roles = await prisma.role.findMany({
 			include: {
 				permissions: {
+					where: {
+						permission: {
+							active: true,
+						},
+					},
 					include: {
 						permission: true,
 					},
@@ -39,9 +60,18 @@ export async function GET(request: NextRequest) {
 			orderBy: {
 				createdAt: 'desc',
 			},
+			take: limit,
+			skip: offset,
 		});
 
-		return NextResponse.json(roles);
+		const totalCount = await prisma.permission.count();
+		const totalPages = Math.ceil(totalCount / limit);
+
+		return NextResponse.json({
+			totalCount,
+			totalPages,
+			roles,
+		});
 	} catch (error) {
 		console.error('Error al listar roles:', error);
 		return NextResponse.json({ error: 'Error al listar roles' }, { status: 500 });
