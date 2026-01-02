@@ -1,4 +1,5 @@
 import { Permission } from './permission';
+import { User } from './user';
 
 export interface RolesResponse {
 	totalCount: number;
@@ -12,27 +13,17 @@ export interface Role {
 	description: string;
 	createdAt: Date;
 	updatedAt: Date;
-	permissions: PermissionElement[];
+	permissions: PermissionRoleElement[];
 	users: UserElement[];
 }
 
-export interface PermissionElement {
+export interface PermissionRoleElement {
 	id: string;
 	roleId: string;
 	permissionId: string;
 	createdAt: Date;
-	permission: Permission;
+	role: Role;
 }
-
-// export interface Permission {
-//   id:        string;
-//   name:      string;
-//   route:     string;
-//   method:    null;
-//   active:    boolean;
-//   createdAt: Date;
-//   updatedAt: Date;
-// }
 
 export interface UserElement {
 	id: string;
@@ -40,10 +31,4 @@ export interface UserElement {
 	roleId: string;
 	createdAt: Date;
 	user: User;
-}
-
-export interface User {
-	id: string;
-	email: string;
-	name: string;
 }

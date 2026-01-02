@@ -8,6 +8,7 @@ const updateUserSchema = z.object({
 	password: z.string().min(6).optional(),
 	name: z.string().optional(),
 	roleIds: z.array(z.string()).optional(),
+	active: z.boolean().optional(),
 });
 
 interface Segments {
@@ -73,6 +74,7 @@ export async function PUT(request: NextRequest, { params }: Segments) {
 		const updateData: any = {
 			...(validatedData.email && { email: validatedData.email }),
 			...(validatedData.name !== undefined && { name: validatedData.name }),
+			...(validatedData.active !== undefined && { active: validatedData.active }),
 		};
 
 		if (validatedData.password) {

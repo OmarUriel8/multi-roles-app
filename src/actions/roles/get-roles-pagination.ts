@@ -4,16 +4,11 @@ import { RolesResponse } from '@/interfaces';
 import { cookies } from 'next/headers';
 
 interface Props {
-	activeOnly?: boolean;
 	page?: number;
 	limit?: number;
 }
 
-export const getRolesPagination = async ({
-	activeOnly = false,
-	page = 0,
-	limit = 10,
-}: Props) => {
+export const getRolesPagination = async ({ page = 0, limit = 10 }: Props) => {
 	try {
 		if (isNaN(Number(page))) page = 1;
 		if (page < 1) page = 1;
@@ -26,9 +21,6 @@ export const getRolesPagination = async ({
 		params.append('limit', limit.toString());
 		if (page > 0) {
 			params.append('offset', ((page - 1) * limit).toString());
-		}
-		if (activeOnly) {
-			params.append('active', 'true');
 		}
 
 		const res = await fetch(

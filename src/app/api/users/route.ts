@@ -6,8 +6,9 @@ import { z } from 'zod';
 const createUserSchema = z.object({
 	email: z.string().email(),
 	password: z.string().min(6),
-	name: z.string().optional(),
+	name: z.string(),
 	roleIds: z.array(z.string()).optional(),
+	active: z.boolean(),
 });
 
 export async function GET(request: NextRequest) {
@@ -18,7 +19,25 @@ export async function GET(request: NextRequest) {
 			return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
 		}
 
+		const { searchParams } = new URL(request.url);
+		const limitParam = searchParams.get('limit');
+		const offsetParam = searchParams.get('offset');
+
+		let limit = Number(limitParam);
+		let offset = Number(offsetParam);
+
+		if (!Number.isFinite(limit) || limit < 1) {
+			limit = 12;
+		}
+
+		if (!Number.isFinite(offset) || offset < 0) {
+			offset = 0;
+		}
+		const activeOnly = searchParams.get('active') === 'true';
+		const where = activeOnly ? { active: true } : {};
+
 		const users = await prisma.user.findMany({
+			where,
 			include: {
 				roles: {
 					include: {
@@ -29,9 +48,18 @@ export async function GET(request: NextRequest) {
 			orderBy: {
 				createdAt: 'desc',
 			},
+			take: limit,
+			skip: offset,
 		});
 
-		return NextResponse.json(users);
+		const totalCount = await prisma.user.count({ where: where });
+		const totalPages = Math.ceil(totalCount / limit);
+
+		return NextResponse.json({
+			totalCount,
+			totalPages,
+			users,
+		});
 	} catch (error) {
 		console.error('Error al listar usuarios:', error);
 		return NextResponse.json({ error: 'Error al listar usuarios' }, { status: 500 });
@@ -56,6 +84,7 @@ export async function POST(request: NextRequest) {
 				email: validatedData.email,
 				password: hashedPassword,
 				name: validatedData.name,
+				active: validatedData.active,
 				roles: validatedData.roleIds
 					? {
 							create: validatedData.roleIds.map((roleId) => ({

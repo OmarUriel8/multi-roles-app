@@ -1,3 +1,5 @@
+import { PermissionRoleElement } from './role';
+
 export interface PermissionsResponse {
 	totalCount: number;
 	totalPages: number;
@@ -12,18 +14,5 @@ export interface Permission {
 	active: boolean;
 	createdAt: Date;
 	updatedAt: Date;
-	roles?: RoleElement[];
-}
-
-export interface RoleElement {
-	id: string;
-	roleId: string;
-	permissionId: string;
-	createdAt: Date;
-	role: RoleRole;
-}
-
-export interface RoleRole {
-	id: string;
-	name: string;
+	roles?: PermissionRoleElement[];
 }
