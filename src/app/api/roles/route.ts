@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
 			skip: offset,
 		});
 
-		const totalCount = await prisma.permission.count();
+		const totalCount = await prisma.role.count();
 		const totalPages = Math.ceil(totalCount / limit);
 
 		return NextResponse.json({

@@ -14,7 +14,7 @@ export default async function NewRolePage({ params }: Props) {
 	if (!data && id != 'new') {
 		return redirect('/admin/roles');
 	}
-	const title = id === 'new' ? 'Crear Nuevo Permiso' : `Editar Permiso`;
+	const title = id === 'new' ? 'Crear Nuevo Role' : `Editar Role`;
 
 	const { permissions } = await getPermissionsPagination({
 		activeOnly: true,
@@ -25,9 +25,7 @@ export default async function NewRolePage({ params }: Props) {
 	return (
 		<div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-3xl mx-auto">
-				<h1 className="text-3xl font-bold text-gray-900 mb-6">
-					{title} {data?.name && <span className="italic">"{data.name}"</span>}
-				</h1>
+				<h1 className="text-3xl font-bold text-gray-900 mb-6">{title}</h1>
 
 				<FormRole role={data} id={id} permissions={permissions} />
 			</div>

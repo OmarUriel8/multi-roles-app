@@ -1,12 +1,10 @@
 'use client';
-import { deleteRoleById } from '@/actions';
+
 import { Button, TableCell, TableRow, TooltipButton } from '@/components';
 import { Role } from '@/interfaces';
 import { useRoleToDelete } from '@/stores';
-import { CircleCheckBig, CircleX, Edit } from 'lucide-react';
+import { CircleX, Edit } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
-import { toast } from 'sonner';
 
 interface Props {
 	role: Role;
@@ -29,7 +27,7 @@ export const TableRowRole = ({ role }: Props) => {
 
 			{/* Descripcion */}
 			<TableCell className="px-6 py-4 whitespace-nowrap">
-				<code className="text-sm text-gray-500">{role.description}</code>
+				<div className="text-sm text-gray-500">{role.description}</div>
 			</TableCell>
 
 			{/* Usuarios */}
@@ -59,7 +57,7 @@ export const TableRowRole = ({ role }: Props) => {
 					</TooltipButton>
 				</Link>
 
-				<TooltipButton title="Activar permiso">
+				<TooltipButton title="Eliminar role">
 					<Button
 						variant="ghost"
 						size="icon"

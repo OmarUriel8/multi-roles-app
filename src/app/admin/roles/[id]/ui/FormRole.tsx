@@ -93,9 +93,12 @@ export const FormRole = ({ role, id, permissions }: Props) => {
 								},
 							})}
 						/>
-						{errors.name && (
-							<p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
-						)}
+
+						<div className="h-6">
+							{errors.name && (
+								<p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
+							)}
+						</div>
 					</div>
 
 					<div>
@@ -110,9 +113,11 @@ export const FormRole = ({ role, id, permissions }: Props) => {
 								},
 							})}
 						/>
-						{errors.description && (
-							<p className="text-xs text-red-500 mt-1">{errors.description.message}</p>
-						)}
+						<div className="h-6">
+							{errors.description && (
+								<p className="text-xs text-red-500 mt-1">{errors.description.message}</p>
+							)}
+						</div>
 					</div>
 
 					<div>
@@ -144,6 +149,20 @@ export const FormRole = ({ role, id, permissions }: Props) => {
 							{permissions.length === 0 && (
 								<p className="text-sm text-gray-500 col-span-2 text-center py-4">
 									No hay permisos disponibles. Crea permisos primero.
+								</p>
+							)}
+						</div>
+						<input
+							type="hidden"
+							{...register('permissionIds', {
+								validate: (value) =>
+									value.length > 0 || 'Debes asignar al menos un permiso',
+							})}
+						/>
+						<div className="h-6">
+							{errors.permissionIds && (
+								<p className="mt-2 text-sm text-red-600">
+									{errors.permissionIds.message}
 								</p>
 							)}
 						</div>

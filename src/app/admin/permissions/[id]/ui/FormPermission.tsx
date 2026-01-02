@@ -87,16 +87,18 @@ export const FormPermission = ({ permission, id }: Props) => {
 
 					{/* Nombre */}
 					<div>
-						<label className="block text-sm font-medium mb-1">Nombre descriptivo</label>
+						<label className="block text-sm font-medium mb-1">Nombre</label>
 						<Input
 							placeholder="Ej: Ver Dashboard Admin"
 							{...register('name', {
 								required: 'El nombre es obligatorio',
 							})}
 						/>
-						{errors.name && (
-							<p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
-						)}
+						<div className="h-6">
+							{errors.name && (
+								<p className="text-xs text-red-500 mt-1">{errors.name.message}</p>
+							)}
+						</div>
 					</div>
 
 					{/* Ruta */}
@@ -111,9 +113,11 @@ export const FormPermission = ({ permission, id }: Props) => {
 						<p className="text-xs text-gray-500 mt-1">
 							La ruta que se intentará proteger. Coincidencia exacta o prefijo.
 						</p>
-						{errors.route && (
-							<p className="text-xs text-red-500">{errors.route.message}</p>
-						)}
+						<div className="h-6">
+							{errors.route && (
+								<p className="text-xs text-red-500">{errors.route.message}</p>
+							)}
+						</div>
 					</div>
 
 					{/* Método HTTP */}

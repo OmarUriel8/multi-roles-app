@@ -16,7 +16,6 @@ export default async function RolesPage({ searchParams }: Props) {
 	const page = (await searchParams).page ? parseInt((await searchParams).page!) : 0;
 
 	const { roles, totalPages } = await getRolesPagination({
-		activeOnly: false,
 		page,
 		limit,
 	});
