@@ -6,6 +6,11 @@ interface Props {
 	params: Promise<{ id: string }>;
 }
 
+export const metadata = {
+	title: 'Formulario de rol',
+	description: 'Formulario de rol',
+};
+
 export default async function NewRolePage({ params }: Props) {
 	const id = (await params).id;
 

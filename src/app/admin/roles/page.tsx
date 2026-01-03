@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { TableRoles } from './ui/TableRoles';
 import { RoleToDeleteDialog } from './ui/RoleToDeleteDialog';
 
+export const metadata = {
+	title: 'Gestion de Roles',
+	description: 'Gestion de Roles',
+};
+
 interface Props {
 	searchParams: Promise<{
 		page: string;

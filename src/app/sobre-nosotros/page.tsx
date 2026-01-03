@@ -1,3 +1,7 @@
+export const metadata = {
+	title: 'Sobre nosostros',
+	description: 'Sobre nosostros',
+};
 export default async function SobreNosotrosPage() {
 	return (
 		<div className="min-h-screen bg-gray-50">

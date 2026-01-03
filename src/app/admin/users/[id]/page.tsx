@@ -2,6 +2,11 @@ import { getRolesPagination, getUserById } from '@/actions';
 import { redirect } from 'next/navigation';
 import { FormUser } from './ui/FormUser';
 
+export const metadata = {
+	title: 'Formulario de Usuario',
+	description: 'Formulario de Usuario',
+};
+
 interface Props {
 	params: Promise<{ id: string }>;
 }

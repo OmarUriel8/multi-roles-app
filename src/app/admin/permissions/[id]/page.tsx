@@ -2,6 +2,11 @@ import { getPermissionById } from '@/actions';
 import { redirect } from 'next/navigation';
 import { FormPermission } from './ui/FormPermission';
 
+export const metadata = {
+	title: 'Formulario de Permisos',
+	description: 'Formulario de Permisos',
+};
+
 interface Props {
 	params: Promise<{ id: string }>;
 }

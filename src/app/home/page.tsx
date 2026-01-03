@@ -1,5 +1,10 @@
 import { auth } from '@/auth';
 
+export const metadata = {
+	title: 'Home',
+	description: 'Home',
+};
+
 export default async function HomePage() {
 	const session = await auth();
 

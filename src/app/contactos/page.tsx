@@ -1,3 +1,7 @@
+export const metadata = {
+	title: 'Contactos',
+	description: 'Contactos',
+};
 export default async function ContactosPage() {
 	return (
 		<div className="min-h-screen bg-gray-50">

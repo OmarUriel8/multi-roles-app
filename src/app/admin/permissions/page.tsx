@@ -3,6 +3,10 @@ import { Button, Card, Pagination } from '@/components';
 import Link from 'next/link';
 import { TablePermissions } from './ui/TablePermissions';
 
+export const metadata = {
+	title: 'Gestion de Permisos',
+	description: 'Gestion de Permisos',
+};
 interface Props {
 	searchParams: Promise<{
 		page: string;

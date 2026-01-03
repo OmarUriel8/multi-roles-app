@@ -3,6 +3,11 @@ import { Button, Card, Pagination } from '@/components';
 import Link from 'next/link';
 import { TableUsers } from './ui/TableUsers';
 
+export const metadata = {
+	title: 'Gestion de Usuarios',
+	description: 'Gestion de Usuarios',
+};
+
 interface Props {
 	searchParams: Promise<{
 		page: string;

@@ -1,5 +1,10 @@
 import Link from 'next/link';
 
+export const metadata = {
+	title: 'Gestion del administrador',
+	description: 'Gestion del administrador',
+};
+
 export default function AdminPage() {
 	return (
 		<div className="min-h-screen bg-gray-50">
