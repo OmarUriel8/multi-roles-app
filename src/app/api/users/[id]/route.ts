@@ -131,10 +131,7 @@ export async function PUT(request: NextRequest, { params }: Segments) {
 	}
 }
 
-export async function DELETE(
-	request: NextRequest,
-	{ params }: { params: { id: string } }
-) {
+export async function DELETE(request: NextRequest, { params }: Segments) {
 	try {
 		const session = await auth();
 
@@ -143,7 +140,8 @@ export async function DELETE(
 		}
 
 		// No permitir eliminar el propio usuario
-		if (session.user.id === params.id) {
+		const id = (await params).id;
+		if (session.user.id === id) {
 			return NextResponse.json(
 				{ error: 'No puedes eliminar tu propio usuario' },
 				{ status: 400 }
@@ -151,7 +149,7 @@ export async function DELETE(
 		}
 
 		await prisma.user.delete({
-			where: { id: params.id },
+			where: { id: id },
 		});
 
 		return NextResponse.json({ message: 'Usuario eliminado correctamente' });
