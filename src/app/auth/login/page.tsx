@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { LoginForm } from './ui/LoginForm';
 
 export const metadata = {
@@ -15,7 +16,9 @@ export default function LoginPage() {
 					</h2>
 				</div>
 
-				<LoginForm />
+				<Suspense fallback={<p>Cargando...</p>}>
+					<LoginForm />
+				</Suspense>
 			</div>
 		</div>
 	);
